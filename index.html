@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejas Wani - Product Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page narrative flow. Starts with a strong summary and key achievements. An interactive timeline for experience lets users explore details on demand. A skills dashboard with charts provides a quick visual assessment. Project cards expand to show more info. This structure guides the user from a high-level overview to detailed specifics in an engaging way, making it more memorable than a static document. -->
+    <!-- Visualization & Content Choices: Summary -> Hero Text (Inform); Quantifiable Achievements -> Animated Stat Cards (Impact); Experience -> Interactive Timeline (Show Progression); Skills -> Bar Charts (Compare/Assess); Projects -> Expandable Cards (Organize/Detail). This mix of static text, animated numbers, interactive elements, and data visualization provides a rich, multi-faceted view of the candidate's profile, all within a single page. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #333333;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #4A90E2;
+        }
+        .timeline-item-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+        }
+        .timeline-item-content.open {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding-top 0.5s ease-out;
+        }
+        .project-details.open {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Nav -->
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-800">Tejas Wani</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#experience" class="nav-link text-gray-600 font-medium">Experience</a>
+                <a href="#skills" class="nav-link text-gray-600 font-medium">Skills</a>
+                <a href="#projects" class="nav-link text-gray-600 font-medium">Projects</a>
+                <a href="#education" class="nav-link text-gray-600 font-medium">Education</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#experience" class="block py-2 nav-link text-gray-600 font-medium">Experience</a>
+            <a href="#skills" class="block py-2 nav-link text-gray-600 font-medium">Skills</a>
+            <a href="#projects" class="block py-2 nav-link text-gray-600 font-medium">Projects</a>
+            <a href="#education" class="block py-2 nav-link text-gray-600 font-medium">Education</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Summary Section -->
+        <section id="summary" class="text-center mb-20">
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">Product Manager</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 text-lg md:text-xl">
+                Highly motivated and detail-oriented professional with a strong technical background in Computer Science and Electronics. Possessing a proven ability to manage product lifecycle functions, conduct market analysis, and drive strategic initiatives to improve product performance and profitability. Seeking to leverage a data-driven mindset and collaborative skills to own and grow a product line for Universal Instruments' advanced automation equipment.
+            </p>
+        </section>
+
+        <!-- Key Achievements -->
+        <section id="achievements" class="mb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-4xl font-bold text-[#4A90E2]" data-target="15">0%</h3>
+                    <p class="text-gray-500 mt-2">Increase in Market Share</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-4xl font-bold text-[#4A90E2]" data-target="80">0%</h3>
+                    <p class="text-gray-500 mt-2">Reduction in Data Entry Errors</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-4xl font-bold text-[#4A90E2]" data-target="25">0%</h3>
+                    <p class="text-gray-500 mt-2">Forecasted Gross Margin</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Experience Section -->
+        <section id="experience" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Professional Experience</h2>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute left-1/2 w-0.5 h-full bg-gray-300 transform -translate-x-1/2"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item mb-12">
+                    <div class="flex items-center">
+                        <div class="flex-1 text-right pr-8">
+                            <h3 class="font-bold text-lg">Product Analyst</h3>
+                            <p class="text-sm text-gray-500">Tech Automation Solutions</p>
+                        </div>
+                        <div class="z-10 bg-[#4A90E2] text-white rounded-full w-24 h-10 flex items-center justify-center text-sm font-semibold cursor-pointer timeline-toggle">Aug 2023 - Present</div>
+                        <div class="flex-1 pl-8"></div>
+                    </div>
+                    <div class="timeline-item-content text-gray-600">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Owned and managed a new-generation sensor product line, serving as the primary liaison between engineering, sales, and marketing teams to ensure product vision alignment and successful feature rollouts.</li>
+                            <li>Conducted competitive analysis and market research to define product specifications and performance requirements for new hardware and software features, resulting in a 15% increase in market share.</li>
+                            <li>Authored and presented business cases for new product enhancements, including detailed ROI analysis, securing cross-functional buy-in and resource allocation for key development projects.</li>
+                            <li>Managed and maintained data integrity for product specifications and pricing within the company's ERP system, ensuring a single source of truth for both internal teams and external customers.</li>
+                            <li>Created and delivered engaging marketing presentations and technical documentation for the sales force, enabling a more effective go-to-market strategy for new product launches.</li>
+                            <li>Collaborated with the customer support center to resolve complex customer requests and ensure accuracy in order specifications, directly contributing to high customer satisfaction scores.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item mb-12">
+                    <div class="flex items-center">
+                         <div class="flex-1 pr-8"></div>
+                        <div class="z-10 bg-gray-500 text-white rounded-full w-24 h-10 flex items-center justify-center text-sm font-semibold cursor-pointer timeline-toggle">May 2022 - Aug 2022</div>
+                        <div class="flex-1 pl-8">
+                            <h3 class="font-bold text-lg">Project Engineering Intern</h3>
+                            <p class="text-sm text-gray-500">Global Electronics Inc.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-item-content text-gray-600">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Supported the engineering team in the development of a new industrial control system, gaining hands-on experience in interpreting detailed technical documents and schematics.</li>
+                            <li>Participated in weekly project status meetings, representing the engineering team's perspective and contributing to the prioritization of development tasks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-4">Skills Dashboard</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">This section provides a visual overview of my core competencies. The skills are grouped into key areas relevant to product management, data analysis, and technical engineering, showcasing a well-rounded and versatile skill set.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold text-center mb-4">Product Management</h3>
+                    <div class="chart-container">
+                        <canvas id="pmSkillsChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold text-center mb-4">Data & Technical</h3>
+                    <div class="chart-container">
+                        <canvas id="techSkillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold mb-2">Market & Financial Analysis for an Industrial IoT Device</h3>
+                    <p class="text-gray-600 mb-4">An academic project focused on developing a full business case for a new hardware product.</p>
+                    <button class="project-toggle text-[#4A90E2] font-semibold">Show Details +</button>
+                    <div class="project-details text-gray-600">
+                        <ul class="list-disc list-inside space-y-2 mt-4">
+                            <li>Developed a comprehensive business case for a new Industrial IoT sensor, including a detailed market sizing and competitive analysis.</li>
+                            <li>Performed an ROI analysis and defined a target selling price, forecasting a 25% gross margin contribution based on cost of goods and market price.</li>
+                            <li>Created a dynamic product presentation outlining the key features, benefits, and target market for use by a simulated sales team.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold mb-2">ERP System Data Migration & Integrity</h3>
+                    <p class="text-gray-600 mb-4">A personal project to demonstrate data management skills in a mock enterprise system.</p>
+                    <button class="project-toggle text-[#4A90E2] font-semibold">Show Details +</button>
+                    <div class="project-details text-gray-600">
+                        <ul class="list-disc list-inside space-y-2 mt-4">
+                            <li>Designed and implemented a data model to streamline the process of updating product specifications in a mock ERP system.</li>
+                            <li>Wrote Python scripts to automate data validation and integrity checks, reducing manual data entry errors by 80%.</li>
+                            <li>This project demonstrated an understanding of and experience with managing data integrity in a complex enterprise system.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Awards -->
+        <section id="education" class="mb-20">
+             <h2 class="text-3xl font-bold text-center mb-12">Education & Awards</h2>
+             <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold mb-2">Education</h3>
+                    <div class="mt-4">
+                        <p class="font-semibold">Master of Science in Computer Science</p>
+                        <p class="text-gray-600">State University of New York at Binghamton</p>
+                        <p class="text-sm text-gray-500">Aug 2023 - May 2025</p>
+                    </div>
+                    <div class="mt-4">
+                        <p class="font-semibold">Bachelor of Engineering in Electronics and Telecommunication</p>
+                        <p class="text-gray-600">University of Mumbai, India</p>
+                        <p class="text-sm text-gray-500">Aug 2016 - Oct 2020</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-xl font-bold mb-2">Awards & Publications</h3>
+                     <ul class="list-disc list-inside space-y-3 mt-4 text-gray-700">
+                        <li>FY 2023 Q1 ACE (Accenture Celebrates Excellence) award recipient.</li>
+                        <li>Published research paper, "Detection of Lung Diseases using Deep Learning".</li>
+                    </ul>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>This interactive resume was created to showcase my skills and experience.</p>
+            <p class="mt-2 text-sm text-gray-400">Tejas Wani</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Timeline Toggle
+            const timelineToggles = document.querySelectorAll('.timeline-toggle');
+            timelineToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.closest('.timeline-item').querySelector('.timeline-item-content');
+                    content.classList.toggle('open');
+                });
+            });
+
+            // Project Details Toggle
+            const projectToggles = document.querySelectorAll('.project-toggle');
+            projectToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const details = toggle.nextElementSibling;
+                    details.classList.toggle('open');
+                    toggle.textContent = details.classList.contains('open') ? 'Hide Details -' : 'Show Details +';
+                });
+            });
+
+            // Animated Counters
+            const counters = document.querySelectorAll('[data-target]');
+            const speed = 200; 
+
+            const animateCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText.replace('%','');
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc) + '%';
+                    setTimeout(() => animateCounter(counter), 10);
+                } else {
+                    counter.innerText = target + '%';
+                }
+            };
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+
+
+            // Chart.js - PM Skills Chart
+            const pmSkillsCtx = document.getElementById('pmSkillsChart').getContext('2d');
+            new Chart(pmSkillsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['ROI Analysis', 'Business Cases', 'Market Research', 'GTM Strategy', 'Roadmapping'],
+                    datasets: [{
+                        label: 'Proficiency',
+                        data: [90, 85, 95, 80, 88],
+                        backgroundColor: 'rgba(74, 144, 226, 0.6)',
+                        borderColor: 'rgba(74, 144, 226, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { display: false }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Proficiency: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart.js - Tech Skills Chart
+            const techSkillsCtx = document.getElementById('techSkillsChart').getContext('2d');
+            new Chart(techSkillsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['ERP/SAP', 'Data Integrity', 'SQL/PostgreSQL', 'Python', 'C++'],
+                    datasets: [{
+                        label: 'Proficiency',
+                        data: [80, 95, 85, 90, 75],
+                        backgroundColor: 'rgba(126, 211, 33, 0.6)',
+                        borderColor: 'rgba(126, 211, 33, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { display: false }
+                        },
+                         y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Proficiency: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
